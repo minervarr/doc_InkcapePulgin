@@ -1,0 +1,8 @@
+% SPDX-License-Identifier: AGPL-3.0-or-later
+\chapter{Overview}\label{ch:overview}
+Typography and Styles (``Tipografía y estilos'') is an extension for Inkscape. It lets a person work with the fonts that are already installed on the computer, without editing XML or CSS by hand. From one window the user can browse and search all installed font families, collect fonts into personal groups, define named text styles (font, size, weight, italic, line height, letter spacing, color), preview them, and apply a style to the selected text. When a style is changed, every text that uses it can be updated at once.
+
+The extension follows the Inkscape extension model \parencite{inkexdocs,inkscapeext}: a small \texttt{.inx} file declares the menu entry and a Python script does the work. The window is built with GTK 3 and Pango, which Inkscape already provides, and the font list comes from Pango and fontconfig \parencite{fontconfig}. The interface is in Spanish; this manual is in English. It was tested with Inkscape 1.4.4 on Linux.
+
+\section{Scope}
+This first version is only the typographic manager. QR codes, social icons, charts, and slide export are planned but not present. The extension has no official typeface: the initial styles use the generic families \texttt{serif}, \texttt{sans-serif}, and \texttt{monospace} as editable examples.

@@ -1,0 +1,14 @@
+% SPDX-License-Identifier: AGPL-3.0-or-later
+\chapter{Building and Testing}\label{ch:development}
+There is nothing to compile. The tests use \texttt{unittest} \parencite{pythonunittest}. The module \texttt{inkex} comes with Inkscape and is not on the normal Python path. The test for \texttt{apply.py} looks for it in the usual Inkscape folders and, if it cannot be found, is skipped with a message. To be explicit:
+\begin{verbatim}
+PYTHONPATH=/usr/share/inkscape/extensions:. \
+  python3 -m unittest discover -s tests -v
+\end{verbatim}
+There are 17 tests: the store (persistence and defaults), fonts (discovery and import), dialog logic, and the application of styles to the sample drawing \texttt{tests/fixtures/sample.svg}.
+
+\section{Package}
+\texttt{packaging/arch/PKGBUILD} installs the extension into \texttt{/usr/share/inkscape/extensions/presentaciones-tipografia}. Run \texttt{makepkg -f} in \texttt{packaging/arch}.
+
+\section{Licence}
+GPL-3.0-or-later, which is compatible with the GPL-2.0-or-later licence of Inkscape.

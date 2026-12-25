@@ -1,0 +1,42 @@
+% SPDX-License-Identifier: AGPL-3.0-or-later
+\chapter{Reference}\label{ch:reference}
+\section{Command Line of the Entry Point}
+Inkscape runs the script itself. For tests it can also be run from a terminal, with \texttt{PYTHONPATH} including the Inkscape extensions folder (for example \texttt{/usr/share/inkscape/extensions}):
+\begin{verbatim}
+python3 tipografia.py --id=body --apply-style=sty_cuerpo in.svg > out.svg
+python3 tipografia.py --smoke-test in.svg > out.svg
+\end{verbatim}
+\begin{description}
+  \item[\texttt{--apply-style ID}] Apply the style with this identifier to the selected texts without opening the window; fails when the style does not exist or nothing selected is text.
+  \item[\texttt{--smoke-test}] Open and close the window automatically (also enabled by \texttt{PRESENTACIONES\_SMOKE\_TEST=1}).
+\end{description}
+
+\section{Environment Variables}
+\begin{description}
+  \item[\texttt{PRESENTACIONES\_CONFIG\_DIR}] Folder for \texttt{tipografia.json} (tests).
+  \item[\texttt{PRESENTACIONES\_FONT\_DIR}] Folder that receives imported fonts.
+  \item[\texttt{INKSCAPE\_PROFILE\_DIR}] Set by Inkscape; the library is stored below it.
+  \item[\texttt{XDG\_CONFIG\_HOME}, \texttt{XDG\_DATA\_HOME}] Respected on Linux.
+\end{description}
+
+\section{Style Fields}
+\begin{apatable}{Fields of a Text Style}{tab:style}
+  \begin{tabular}{@{}lll@{}}\toprule \stubhead{Field} & Type & Meaning \\ \midrule
+    \texttt{font\_family} & text & Family name or generic family \\
+    \texttt{font\_size}, \texttt{unit} & number, text & Size and its unit (default \texttt{px}) \\
+    \texttt{font\_weight} & integer & CSS weight, 100 to 900 \\
+    \texttt{font\_style} & text & \texttt{normal} or \texttt{italic} \\
+    \texttt{line\_height} & number & Multiple of the font size \\
+    \texttt{letter\_spacing} & number & Pixels \\
+    \texttt{fill}, \texttt{fill\_opacity} & text, number & Color and opacity \\ \bottomrule
+  \end{tabular}
+  \tablenote{The fields correspond to the dataclass \texttt{TextStyle} in \texttt{presentacion/store.py}.}
+\end{apatable}
+
+\section{Python Interface}
+\begin{description}
+  \item[\texttt{Library}] \texttt{add\_group}, \texttt{rename\_group}, \texttt{delete\_group}, \texttt{add\_fonts\_to\_group}, \texttt{remove\_fonts\_from\_group}, \texttt{find\_style}, \texttt{upsert\_style}, \texttt{delete\_style}, \texttt{dup\_style}, \texttt{to\_dict}, \texttt{from\_dict}.
+  \item[Persistence] \texttt{load\_library}, \texttt{save\_library}, \texttt{default\_library}, \texttt{library\_location}.
+  \item[Fonts] \texttt{list\_fonts}, \texttt{find\_font}, \texttt{is\_installed}, \texttt{import\_font\_file}, \texttt{family\_from\_file}, \texttt{run\_fc\_cache}.
+  \item[SVG] \texttt{collect\_selected\_text}, \texttt{apply\_style\_to\_text}, \texttt{update\_tagged\_texts}, \texttt{count\_tagged\_texts}.
+\end{description}

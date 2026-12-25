@@ -1,0 +1,28 @@
+% SPDX-License-Identifier: AGPL-3.0-or-later
+\DocumentMetadata{lang=en, pdfstandard=ua-2, tagging=on}
+\documentclass[mode=long,lang=en]{apa7x}
+\addbibresource{refs.bib}
+
+\title{Typography and Styles for Inkscape: Manual}
+\author{The inkcapePulgin Project}
+\affiliation{minervarr}
+\documenttype{Software Manual}
+\submissionnote{Documentation of 2026-12-19}
+\duedate{2026-12-19}
+
+\begin{document}
+\maketitle
+\begin{abstract}
+Typography and Styles is an Inkscape extension that manages the fonts installed on the computer and a personal library of named text styles. It previews a style, applies it to the selected text, and updates every text that uses it. This manual explains what the extension does, how to install and use it step by step, how it is organized, which files, variables, and interfaces it has, and how it is tested and packaged.
+\end{abstract}
+\tableofcontents
+
+\include{chapters/01-overview}
+\include{chapters/02-usage}
+\include{chapters/03-architecture}
+\include{chapters/04-reference}
+\include{chapters/05-development}
+\include{chapters/06-changelog}
+
+\printreferences
+\end{document}

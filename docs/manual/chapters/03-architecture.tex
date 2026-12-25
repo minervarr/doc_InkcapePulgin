@@ -1,0 +1,15 @@
+% SPDX-License-Identifier: AGPL-3.0-or-later
+\chapter{Architecture}\label{ch:architecture}
+\begin{description}
+  \item[\texttt{tipografia.inx}] Declares the extension (identifier \texttt{org.minervarr.presentaciones.tipografia}), its place in the Extensions menu, and the command that runs \texttt{tipografia.py}.
+  \item[\texttt{tipografia.py}] The entry point: class \texttt{TypographyExtension}, an \texttt{inkex.EffectExtension}. It loads the library, lists fonts, defines the callbacks (apply, update, has-selection), and opens the dialog.
+  \item[\texttt{presentacion/paths.py}] Where the library and the user fonts live, per operating system, with environment overrides.
+  \item[\texttt{presentacion/fonts.py}] Finds installed families (Pango first, \texttt{fc-list} as a fallback), reads the family of a font file, imports font files, and runs \texttt{fc-cache}.
+  \item[\texttt{presentacion/store.py}] The data model and its persistence: \texttt{FontGroup}, \texttt{TextStyle}, and \texttt{Library}, with atomic JSON writes.
+  \item[\texttt{presentacion/apply.py}] Edits the SVG: collects the selected text, writes the style as inline properties, and re-applies styles to tagged texts.
+  \item[\texttt{presentacion/dialog.py}] The GTK 3 dialog \texttt{TypographyDialog} with the two tabs and the preview.
+  \item[\texttt{data/defaults.json}] The example styles (title, subtitle, body, quotation) used the first time.
+\end{description}
+
+\section{How a Style Reaches the Drawing}
+Inkscape often rewrites text with inline styles when it is edited, so the extension also writes inline properties (\texttt{font-family}, \texttt{font-size}, \texttt{font-weight}, \texttt{font-style}, \texttt{line-height}, \texttt{letter-spacing}, \texttt{fill}, \texttt{fill-opacity}) on the text object and on every span inside it. It then sets the attribute \texttt{data-tipografia} to the style identifier. ``Update texts'' searches the document for that attribute and applies the stored style again. A font family with spaces or commas is quoted for CSS; generic families are left bare.

@@ -1,0 +1,23 @@
+% SPDX-License-Identifier: AGPL-3.0-or-later
+\chapter{Installing and Using the Extension}\label{ch:usage}
+\section{Installing}
+\begin{description}
+  \item[With the package] Install the \texttt{.pkg.tar.zst} file built from \texttt{packaging/arch/PKGBUILD} with the graphical package installer. It places the extension in the system extensions folder of Inkscape. Restart Inkscape.
+  \item[Without the package, on Linux] Open a terminal in the project folder and run \texttt{./install.sh}. It copies the extension into the Inkscape user profile (\texttt{\textasciitilde/.config/inkscape/extensions/presentaciones-tipografia/}). Set \texttt{INKSCAPE\_PROFILE\_DIR} first if you use another profile, for example the Flatpak one.
+  \item[Manually] Copy \texttt{tipografia.inx}, \texttt{tipografia.py}, \texttt{presentacion/}, and \texttt{data/} into a folder called \texttt{presentaciones-tipografia} inside the extensions folder of the Inkscape profile (Windows: \texttt{\%APPDATA\%\textbackslash inkscape\textbackslash extensions}; macOS: the \texttt{org.inkscape.Inkscape} profile folder).
+\end{description}
+After restarting Inkscape the entry appears under Extensions, Presentaciones, ``Tipografía y estilos\ldots''.
+
+\section{Using It}
+\begin{enumerate}
+  \item Select one or more text objects on the canvas (selecting a group or layer works too: every text inside is used).
+  \item Open the extension. The window has two tabs, \emph{Fuentes} (fonts) and \emph{Estilos} (styles).
+  \item In \emph{Fuentes}, type in the search box to filter families, create a group with ``Nuevo grupo'', and add or remove fonts. ``Importar fuente'' copies a \texttt{.ttf}, \texttt{.otf}, or \texttt{.ttc} file into the user font folder and refreshes the list.
+  \item In \emph{Estilos}, press ``Nuevo'' (or ``Duplicar'' to start from an existing style), set the properties, and watch the preview. ``Guardar'' stores the style; with the checkbox on, it also updates the texts that already use it. ``Actualizar textos'' forces that update. ``Aplicar a selección'' applies the style to the selected text and closes the window.
+\end{enumerate}
+
+\section{Things to Know}
+Applying a style normalizes all the spans inside a text object, so a single word with another font or weight loses that local contrast. Fonts that you import must also be installed on the system for exported PDFs to use them, because Inkscape does not reliably use fonts embedded in the SVG. The \texttt{.woff} and \texttt{.woff2} formats are not imported; convert them first. There is no button to uninstall an imported font; delete its file from the font folder.
+
+\section{Where Your Data Lives}
+Groups and styles are saved in one JSON file, \texttt{tipografia.json}, in the \texttt{presentaciones} folder of the Inkscape profile (on Linux \texttt{\textasciitilde/.config/inkscape/presentaciones/}). It is outside the extension folder, so updating the extension never erases it. To back up, copy that file. If the file is damaged it is renamed to \texttt{.broken} and a fresh library with the example styles is created.
