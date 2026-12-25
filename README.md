@@ -1,15 +1,15 @@
 > **SPLIT LAYOUT (2026-12-25).** This project was split into three sibling repositories:
-> `src_InkcapePulgin` (extension, install.sh, PKGBUILD, LICENSE/COPYING), `doc_InkcapePulgin` (this one:
-> README and LaTeX manual) and `test_InkcapePulgin` (unit tests and a root CMakeLists.txt that runs them
+> `src-inkscape-typography-plugin` (extension, install.sh, PKGBUILD, LICENSE/COPYING), `doc-inkscape-typography-plugin` (this one:
+> README and LaTeX manual) and `test-inkscape-typography-plugin` (unit tests and a root CMakeLists.txt that runs them
 > with ctest). Old path -> new path:
 >
 > | old (single repo) | new |
 > |---|---|
-> | `tipografia.py`, `tipografia.inx`, `presentacion/`, `data/`, `install.sh`, `packaging/`, `LICENSE`, `COPYING` | `src_InkcapePulgin/` (same relative path) |
-> | `README.md`, `docs/manual/` | `doc_InkcapePulgin/` (same relative path) |
-> | `tests/` | `test_InkcapePulgin/tests/` |
+> | `tipografia.py`, `tipografia.inx`, `presentacion/`, `data/`, `install.sh`, `packaging/`, `LICENSE`, `COPYING` | `src-inkscape-typography-plugin/` (same relative path) |
+> | `README.md`, `docs/manual/` | `doc-inkscape-typography-plugin/` (same relative path) |
+> | `tests/` | `test-inkscape-typography-plugin/tests/` |
 >
-> Tests now: `cmake -S test_InkcapePulgin -B build && ctest --test-dir build` (the manual's chapter 5 and the
+> Tests now: `cmake -S test-inkscape-typography-plugin -B build && ctest --test-dir build` (the manual's chapter 5 and the
 > text below keep the old command and paths, historical).
 
 # Tipografía y estilos para Inkscape
