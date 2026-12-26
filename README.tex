@@ -1,0 +1,439 @@
+% Options for packages loaded elsewhere
+\PassOptionsToPackage{unicode}{hyperref}
+\PassOptionsToPackage{hyphens}{url}
+\documentclass[
+]{article}
+\usepackage{xcolor}
+\usepackage{amsmath,amssymb}
+\setcounter{secnumdepth}{-\maxdimen} % remove section numbering
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[T1]{fontenc}
+  \usepackage[utf8]{inputenc}
+  \usepackage{textcomp} % provide euro and other symbols
+\else % if luatex or xetex
+  \usepackage{unicode-math} % this also loads fontspec
+  \defaultfontfeatures{Scale=MatchLowercase}
+  \defaultfontfeatures[\rmfamily]{Ligatures=TeX,Scale=1}
+\fi
+\usepackage{lmodern}
+\ifPDFTeX\else
+  % xetex/luatex font selection
+\fi
+% Use upquote if available, for straight quotes in verbatim environments
+\IfFileExists{upquote.sty}{\usepackage{upquote}}{}
+\IfFileExists{microtype.sty}{% use microtype if available
+  \usepackage[]{microtype}
+  \UseMicrotypeSet[protrusion]{basicmath} % disable protrusion for tt fonts
+}{}
+\makeatletter
+\@ifundefined{KOMAClassName}{% if non-KOMA class
+  \IfFileExists{parskip.sty}{%
+    \usepackage{parskip}
+  }{% else
+    \setlength{\parindent}{0pt}
+    \setlength{\parskip}{6pt plus 2pt minus 1pt}}
+}{% if KOMA class
+  \KOMAoptions{parskip=half}}
+\makeatother
+\usepackage{color}
+\usepackage{fancyvrb}
+\newcommand{\VerbBar}{|}
+\newcommand{\VERB}{\Verb[commandchars=\\\{\}]}
+\DefineVerbatimEnvironment{Highlighting}{Verbatim}{commandchars=\\\{\}}
+% Add ',fontsize=\small' for more characters per line
+\newenvironment{Shaded}{}{}
+\newcommand{\AlertTok}[1]{\textcolor[rgb]{1.00,0.00,0.00}{\textbf{#1}}}
+\newcommand{\AnnotationTok}[1]{\textcolor[rgb]{0.38,0.63,0.69}{\textbf{\textit{#1}}}}
+\newcommand{\AttributeTok}[1]{\textcolor[rgb]{0.49,0.56,0.16}{#1}}
+\newcommand{\BaseNTok}[1]{\textcolor[rgb]{0.25,0.63,0.44}{#1}}
+\newcommand{\BuiltInTok}[1]{\textcolor[rgb]{0.00,0.50,0.00}{#1}}
+\newcommand{\CharTok}[1]{\textcolor[rgb]{0.25,0.44,0.63}{#1}}
+\newcommand{\CommentTok}[1]{\textcolor[rgb]{0.38,0.63,0.69}{\textit{#1}}}
+\newcommand{\CommentVarTok}[1]{\textcolor[rgb]{0.38,0.63,0.69}{\textbf{\textit{#1}}}}
+\newcommand{\ConstantTok}[1]{\textcolor[rgb]{0.53,0.00,0.00}{#1}}
+\newcommand{\ControlFlowTok}[1]{\textcolor[rgb]{0.00,0.44,0.13}{\textbf{#1}}}
+\newcommand{\DataTypeTok}[1]{\textcolor[rgb]{0.56,0.13,0.00}{#1}}
+\newcommand{\DecValTok}[1]{\textcolor[rgb]{0.25,0.63,0.44}{#1}}
+\newcommand{\DocumentationTok}[1]{\textcolor[rgb]{0.73,0.13,0.13}{\textit{#1}}}
+\newcommand{\ErrorTok}[1]{\textcolor[rgb]{1.00,0.00,0.00}{\textbf{#1}}}
+\newcommand{\ExtensionTok}[1]{#1}
+\newcommand{\FloatTok}[1]{\textcolor[rgb]{0.25,0.63,0.44}{#1}}
+\newcommand{\FunctionTok}[1]{\textcolor[rgb]{0.02,0.16,0.49}{#1}}
+\newcommand{\ImportTok}[1]{\textcolor[rgb]{0.00,0.50,0.00}{\textbf{#1}}}
+\newcommand{\InformationTok}[1]{\textcolor[rgb]{0.38,0.63,0.69}{\textbf{\textit{#1}}}}
+\newcommand{\KeywordTok}[1]{\textcolor[rgb]{0.00,0.44,0.13}{\textbf{#1}}}
+\newcommand{\NormalTok}[1]{#1}
+\newcommand{\OperatorTok}[1]{\textcolor[rgb]{0.40,0.40,0.40}{#1}}
+\newcommand{\OtherTok}[1]{\textcolor[rgb]{0.00,0.44,0.13}{#1}}
+\newcommand{\PreprocessorTok}[1]{\textcolor[rgb]{0.74,0.48,0.00}{#1}}
+\newcommand{\RegionMarkerTok}[1]{#1}
+\newcommand{\SpecialCharTok}[1]{\textcolor[rgb]{0.25,0.44,0.63}{#1}}
+\newcommand{\SpecialStringTok}[1]{\textcolor[rgb]{0.73,0.40,0.53}{#1}}
+\newcommand{\StringTok}[1]{\textcolor[rgb]{0.25,0.44,0.63}{#1}}
+\newcommand{\VariableTok}[1]{\textcolor[rgb]{0.10,0.09,0.49}{#1}}
+\newcommand{\VerbatimStringTok}[1]{\textcolor[rgb]{0.25,0.44,0.63}{#1}}
+\newcommand{\WarningTok}[1]{\textcolor[rgb]{0.38,0.63,0.69}{\textbf{\textit{#1}}}}
+\usepackage{longtable,booktabs,array}
+\usepackage{caption}
+\captionsetup[table]{skip=6pt}
+\newcounter{none} % for unnumbered tables
+\usepackage{calc} % for calculating minipage widths
+% Correct order of tables after \paragraph or \subparagraph
+\usepackage{etoolbox}
+\makeatletter
+\patchcmd\longtable{\par}{\if@noskipsec\mbox{}\fi\par}{}{}
+\makeatother
+% Allow footnotes in longtable head/foot
+\IfFileExists{footnotehyper.sty}{\usepackage{footnotehyper}}{\usepackage{footnote}}
+\makesavenoteenv{longtable}
+\setlength{\emergencystretch}{3em} % prevent overfull lines
+\providecommand{\tightlist}{%
+  \setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\usepackage{bookmark}
+\IfFileExists{xurl.sty}{\usepackage{xurl}}{} % add URL line breaks if available
+\urlstyle{same}
+% fallback for those not using the hyperref driver hyperxmp:
+\makeatletter
+\@ifundefined{xmpquote}{\newcommand{\xmpquote}[1]{#1}}{}
+\makeatother
+\hypersetup{
+  hidelinks,
+  pdfcreator={LaTeX via pandoc}}
+
+\author{}
+\date{}
+
+\begin{document}
+
+\begin{quote}
+\textbf{SPLIT LAYOUT (2026-12-25).} This project was split into three sibling repositories:
+\texttt{src\_InkscapeTypographyPlugin} (extension, install.sh, PKGBUILD, LICENSE/COPYING), \texttt{doc\_InkscapeTypographyPlugin} (this one:
+README and LaTeX manual) and \texttt{test\_InkscapeTypographyPlugin} (unit tests and a root CMakeLists.txt that runs them
+with ctest). Old path -\textgreater{} new path:
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}ll@{}}
+\toprule\noalign{}
+old (single repo) & new \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+\texttt{tipografia.py}, \texttt{tipografia.inx}, \texttt{presentacion/}, \texttt{data/}, \texttt{install.sh}, \texttt{packaging/}, \texttt{LICENSE}, \texttt{COPYING} & \texttt{src\_InkscapeTypographyPlugin/} (same relative path) \\
+\texttt{README.md}, \texttt{docs/manual/} & \texttt{doc\_InkscapeTypographyPlugin/} (same relative path) \\
+\texttt{tests/} & \texttt{test\_InkscapeTypographyPlugin/tests/} \\
+\end{longtable}
+}
+
+Tests now: \texttt{cmake\ -S\ test\_InkscapeTypographyPlugin\ -B\ build\ \&\&\ ctest\ -\/-test-dir\ build} (the manual\textquotesingle s chapter 5 and the
+text below keep the old command and paths, historical).
+\end{quote}
+
+\section{Tipografía y estilos para Inkscape}\label{tipografuxeda-y-estilos-para-inkscape}
+
+Extensión de Inkscape para trabajar con \textbf{las fuentes que ya tienes instaladas}
+sin listas fijas ni edición manual de XML/CSS.
+
+La idea es que puedas:
+
+\begin{itemize}
+\tightlist
+\item
+  ver todas las familias tipográficas disponibles en tu sistema;
+\item
+  buscar por nombre;
+\item
+  crear tus propios grupos de fuentes («Mis serif», «Proyecto X», etc.);
+\item
+  guardar estilos con fuente, tamaño, unidad, peso, cursiva, interlineado,
+  espaciado y color;
+\item
+  previsualizar el resultado antes de aplicarlo;
+\item
+  aplicar un estilo al texto seleccionado;
+\item
+  actualizar de una vez todos los textos que usan un estilo;
+\item
+  importar fuentes propias en \texttt{.ttf}, \texttt{.otf} o \texttt{.ttc} desde la interfaz.
+\end{itemize}
+
+No hay una tipografía «oficial» del plugin. Los estilos iniciales usan
+\texttt{serif}, \texttt{sans-serif} y \texttt{monospace} solo como ejemplo editable.
+
+\subsection{Estado actual}\label{estado-actual}
+
+Esta primera versión implementa el \textbf{gestor tipográfico}. Todavía no incluye
+QR, iconos sociales, gráficas ni exportación de diapositivas; la arquitectura
+está preparada para añadirlos después.
+
+Probado con Inkscape \textbf{1.4.4} en Linux. La extensión usa GTK 3, Pango y
+fontconfig, que Inkscape ya incluye en Windows/macOS/Linux.
+
+\subsection{Instalación}\label{instalaciuxf3n}
+
+\subsubsection{Instalación automática (Linux)}\label{instalaciuxf3n-automuxe1tica-linux}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\ExtensionTok{./install.sh}
+\end{Highlighting}
+\end{Shaded}
+
+El script copia la extensión al perfil de Inkscape:
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{\textasciitilde{}/.config/inkscape/extensions/presentaciones{-}tipografia/}
+\end{Highlighting}
+\end{Shaded}
+
+Si usas un perfil alternativo, define \texttt{INKSCAPE\_PROFILE\_DIR} antes de ejecutar.
+En una instalación Flatpak, la ruta suele ser
+\texttt{\textasciitilde{}/.var/app/org.inkscape.Inkscape/config/inkscape/extensions/}; también puedes
+pasar esa ruta con \texttt{INKSCAPE\_PROFILE\_DIR}.
+
+\subsubsection{Instalación manual}\label{instalaciuxf3n-manual}
+
+Copia estas carpetas/archivos dentro de:
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{\textasciitilde{}/.config/inkscape/extensions/presentaciones{-}tipografia/}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{itemize}
+\tightlist
+\item
+  \texttt{tipografia.inx}
+\item
+  \texttt{tipografia.py}
+\item
+  \texttt{presentacion/}
+\item
+  \texttt{data/}
+\end{itemize}
+
+En Windows suele ser:
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{\%APPDATA\%\textbackslash{}inkscape\textbackslash{}extensions\textbackslash{}presentaciones{-}tipografia\textbackslash{}}
+\end{Highlighting}
+\end{Shaded}
+
+En macOS, dentro del perfil de Inkscape:
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{\textasciitilde{}/Library/Application Support/org.inkscape.Inkscape/config/inkscape/extensions/presentaciones{-}tipografia/}
+\end{Highlighting}
+\end{Shaded}
+
+Reinicia Inkscape. La extensión aparecerá en:
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{Extensiones \textgreater{} Presentaciones \textgreater{} Tipografía y estilos…}
+\end{Highlighting}
+\end{Shaded}
+
+\subsection{Uso}\label{uso}
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  Selecciona uno o varios objetos de texto en el lienzo.
+\item
+  Abre \textbf{Extensiones \textgreater{} Presentaciones \textgreater{} Tipografía y estilos\ldots{}}.
+\item
+  En la pestaña \textbf{Fuentes}:
+
+  \begin{itemize}
+  \tightlist
+  \item
+    elige una familia de la lista (se obtiene del sistema);
+  \item
+    escribe en «Buscar fuente» para filtrar;
+  \item
+    crea grupos con \textbf{Nuevo grupo\ldots{}};
+  \item
+    añade o quita fuentes de un grupo;
+  \item
+    importa una fuente con \textbf{Importar fuente\ldots{}}.
+  \end{itemize}
+\item
+  En la pestaña \textbf{Estilos}:
+
+  \begin{itemize}
+  \tightlist
+  \item
+    crea un estilo con \textbf{Nuevo}, o parte de uno existente con \textbf{Duplicar};
+  \item
+    elige fuente, tamaño, peso, cursiva, interlineado, espaciado y color;
+  \item
+    revisa la vista previa;
+  \item
+    \textbf{Guardar} guarda el estilo (y, si está marcada la casilla, actualiza
+    los textos que ya lo usan);
+  \item
+    \textbf{Actualizar textos} fuerza esa actualización;
+  \item
+    \textbf{Aplicar a selección} aplica el estilo al texto seleccionado y cierra.
+  \end{itemize}
+\end{enumerate}
+
+Los textos reciben una marca interna \texttt{data-tipografia}. Por eso un cambio de
+estilo puede propagarse a todos los textos que lo usan sin que tengas que
+seleccionarlos uno a uno.
+
+Al aplicar un estilo se normalizan todos los tramos (\texttt{tspan}) del texto. Si
+tenías una palabra suelta con otra fuente o peso, ese contraste local se
+perderá; el estilo se aplica al objeto de texto completo.
+
+\subsection{Importar una fuente propia}\label{importar-una-fuente-propia}
+
+En la pestaña \textbf{Fuentes}, pulsa \textbf{Importar fuente\ldots{}} y elige un archivo
+\texttt{.ttf}, \texttt{.otf} o \texttt{.ttc}.
+
+El plugin:
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  copia el archivo a la carpeta de fuentes del usuario;
+\item
+  ejecuta \texttt{fc-cache} si está disponible;
+\item
+  refresca la lista;
+\item
+  intenta seleccionar la familia importada.
+\end{enumerate}
+
+Rutas de fuentes de usuario:
+
+\begin{itemize}
+\tightlist
+\item
+  Linux: \texttt{\textasciitilde{}/.local/share/fonts/} (o \texttt{\$XDG\_DATA\_HOME/fonts});
+\item
+  macOS: \texttt{\textasciitilde{}/Library/Fonts/};
+\item
+  Windows: \texttt{\%LOCALAPPDATA\%\textbackslash{}Microsoft\textbackslash{}Windows\textbackslash{}Fonts\textbackslash{}}.
+\end{itemize}
+
+Si la fuente no aparece inmediatamente, reinicia Inkscape. Para que el PDF
+exportado use la fuente, también debe estar instalada en el sistema: Inkscape
+no usa de forma fiable las fuentes incrustadas en el SVG.
+
+Formatos como \texttt{.woff} o \texttt{.woff2} no se importan actualmente; conviértelos a
+\texttt{.otf} o \texttt{.ttf} antes de usarlos.
+
+\subsection{Dónde se guardan los datos}\label{duxf3nde-se-guardan-los-datos}
+
+La biblioteca tipográfica se guarda en el perfil de Inkscape:
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{\textasciitilde{}/.config/inkscape/presentaciones/tipografia.json}
+\end{Highlighting}
+\end{Shaded}
+
+En Windows/macOS se usa la carpeta de configuración equivalente del perfil de
+Inkscape. El JSON es interno: no hace falta editarlo. Si quieres hacer una
+copia de seguridad, copia ese archivo.
+
+Las fuentes importadas no se guardan en esa carpeta: se copian a la carpeta de
+fuentes del sistema/usuario.
+
+\subsection{Pruebas}\label{pruebas}
+
+Desde la raíz del proyecto:
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\VariableTok{PYTHONPATH}\OperatorTok{=}\NormalTok{/usr/share/inkscape/extensions:. }\DataTypeTok{\textbackslash{}}
+  \ExtensionTok{python3} \AttributeTok{{-}m}\NormalTok{ unittest discover }\AttributeTok{{-}s}\NormalTok{ tests }\AttributeTok{{-}v}
+\end{Highlighting}
+\end{Shaded}
+
+También hay una prueba de apertura/cierre de la ventana:
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\VariableTok{PRESENTACIONES\_CONFIG\_DIR}\OperatorTok{=}\NormalTok{/tmp/tipografia{-}test }\DataTypeTok{\textbackslash{}}
+\VariableTok{PYTHONPATH}\OperatorTok{=}\NormalTok{/usr/share/inkscape/extensions:. }\DataTypeTok{\textbackslash{}}
+\ExtensionTok{python3}\NormalTok{ tipografia.py }\AttributeTok{{-}{-}smoke{-}test}\NormalTok{ tests/fixtures/sample.svg }\OperatorTok{\textgreater{}}\NormalTok{ /tmp/out.svg}
+\end{Highlighting}
+\end{Shaded}
+
+Aplicación no interactiva de un estilo por id (útil para pruebas):
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\VariableTok{PYTHONPATH}\OperatorTok{=}\NormalTok{/usr/share/inkscape/extensions:. }\DataTypeTok{\textbackslash{}}
+\ExtensionTok{python3}\NormalTok{ tipografia.py }\AttributeTok{{-}{-}id}\OperatorTok{=}\NormalTok{body }\AttributeTok{{-}{-}apply{-}style}\OperatorTok{=}\NormalTok{sty\_cuerpo }\DataTypeTok{\textbackslash{}}
+\NormalTok{  tests/fixtures/sample.svg }\OperatorTok{\textgreater{}}\NormalTok{ /tmp/out.svg}
+\end{Highlighting}
+\end{Shaded}
+
+\subsection{Estructura}\label{estructura}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{tipografia.inx          Menú y metadatos de la extensión}
+\NormalTok{tipografia.py           Entrada de Inkscape (EffectExtension)}
+\NormalTok{presentacion/}
+\NormalTok{  paths.py              Rutas de configuración y fuentes}
+\NormalTok{  fonts.py              Descubrimiento e importación de fuentes}
+\NormalTok{  store.py              Grupos, estilos y persistencia JSON}
+\NormalTok{  apply.py              Aplicación/actualización sobre el SVG}
+\NormalTok{  dialog.py             Interfaz GTK}
+\NormalTok{data/defaults.json      Estilos de ejemplo}
+\NormalTok{tests/                  Pruebas unitarias y SVG de ejemplo}
+\NormalTok{install.sh              Instalador para Linux}
+\end{Highlighting}
+\end{Shaded}
+
+\subsection{Limitaciones y siguientes pasos}\label{limitaciones-y-siguientes-pasos}
+
+\begin{itemize}
+\tightlist
+\item
+  La importación de fuentes en Windows es «best effort»; puede requerir
+  reiniciar Inkscape o instalar la fuente desde el sistema.
+\item
+  Todavía no hay interfaz para desinstalar una fuente importada; se puede
+  borrar el archivo de la carpeta de fuentes.
+\item
+  Los estilos son planos; se pueden añadir carpetas/grupos de estilos más
+  adelante.
+\item
+  La vista previa es una aproximación de Pango; el resultado final puede
+  variar ligeramente según la versión de Inkscape y la fuente.
+\item
+  Próximos módulos: QR, iconos, gráficas y exportación PNG/PDF.
+\end{itemize}
+
+\subsection{Documentación y paquete}\label{documentaciuxf3n-y-paquete}
+
+\begin{itemize}
+\tightlist
+\item
+  Manual (APA, LaTeX, en inglés): \texttt{docs/manual/} (se compila con \texttt{latexmk}).
+\item
+  Paquete de Arch: \texttt{packaging/arch/PKGBUILD} (\texttt{makepkg\ -f}); instala la
+  extensión en \texttt{/usr/share/inkscape/extensions/}.
+\item
+  \texttt{tests/test\_apply.py} busca \texttt{inkex} en las carpetas habituales de Inkscape;
+  si no lo encuentra, se omite con un aviso.
+\end{itemize}
+
+\subsection{Licencia}\label{licencia}
+
+GPL-3.0-or-later. Es compatible con la licencia GPL-2.0-or-later de Inkscape.
+
+\end{document}
